@@ -1,0 +1,45 @@
+openapi: 3.0.0
+info:
+  title: Chat Component API Contract
+  version: 1.0.0
+  description: API contract for the Chat Component, focusing on conversation endpoints.
+paths:
+  /api/conversation:
+    post:
+      summary: Send a message to the conversational agent
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                userId:
+                  type: string
+                  description: Unique identifier for the user.
+                question:
+                  type: string
+                  description: The user's message or question.
+      responses:
+        '200':
+          description: The agent's response
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  response:
+                    type: string
+                    description: The agent's textual response.
+                  # Additional properties for rich content could be added here
+                  # For example:
+                  # richContent:
+                  #   type: array
+                  #   items:
+                  #     type: object
+                  #     properties:
+                  #       type:
+                  #         type: string
+                  #         enum: [text, image, list, button]
+                  #       value:
+                  #         type: string
